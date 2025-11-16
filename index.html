@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Poultry System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #4CAF50;
+    --secondary: #2E7D32;
+    --accent: #FFC107;
+    --sidebar-bg: #1B1B1B;
+    --light: #f4f4f9;
+    --text-dark: #222;
+    --text-light: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f0f2f5;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Login/Register Page Styles */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-page::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg, #667eea, #764ba2, #f7971e, #ff5858, #667eea);
+    animation: rotateBG 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateBG {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+.auth-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.9s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-container img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    padding: 5px;
+}
+
+.auth-container h2 {
+    text-align: center;
+    color: #7B3F00;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C48A3C;
+    border-radius: 10px;
+    font-size: 16px;
+    background-color: #fffdf7;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #A05A2C;
+    box-shadow: 0 0 6px rgba(192, 118, 35, 0.3);
+}
+
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.btn-auth {
+    width: 100%;
+    padding: 12px;
+    background-color: #C48A3C;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-auth:hover {
+    background-color: #A05A2C;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(160, 90, 44, 0.3);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #C48A3C;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-switch a:hover {
+    color: #A05A2C;
+}
+
+.error-message {
+    color: #dc3545;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Dashboard Styles */
+.app-container {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: var(--sidebar-bg);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transition: transform 0.3s ease;
+    z-index: 1001;
+}
+
+.sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+.sidebar .brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-btn:hover, .control-btn.active {
+    background: var(--primary);
+}
+
+.topbar {
+    display: none;
+    background: var(--sidebar-bg);
+    color: var(--text-light);
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+
+.topbar .menu-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.topbar h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 25px;
+    flex: 1;
+    background: #f0f2f5;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.card i {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+/* Page Content Styles */
+.page-content {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-title {
+    font-weight: 700;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #4CAF50, #2E7D32);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-close-page {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-close-page:hover {
+    background: #c82333;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding-top: 70px;
+    }
+
+    .topbar {
+        display: flex;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+/* Account Page Styles */
+.account-box {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.profile-icon {
+    font-size: 80px;
+    margin-bottom: 12px;
+    color: #4CAF50;
+    text-align: center;
+}
+
+.account-info p {
+    margin: 14px 0;
+    font-size: 16px;
+    padding: 14px 18px;
+    background: rgba(76, 175, 80, 0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.account-info p:hover {
+    transform: translateX(6px);
+    background: rgba(76, 175, 80, 0.15);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.account-info i {
+    font-size: 18px;
+    color: #4CAF50;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #ff5858, #f7971e);
+    border: none;
+    padding: 15px 20px;
+    border-radius: 12px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 28px;
+    width: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content-custom {
+    background: #fff;
+    color: #333;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    animation: scaleUp 0.3s ease;
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.confirm-btn {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.confirm-btn:hover {
+    background: #c0392b;
+}
+
+.cancel-btn {
+    background: #ccc;
+}
+
+.cancel-btn:hover {
+    background: #aaa;
+}
+</style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="auth-page">
+    <div class="auth-container">
+        <div class="logo-container">
+            <i class="fas fa-dove" style="font-size: 60px; color: #4CAF50;"></i>
+        </div>
+        <h2>Login Here</h2>
+        <div id="loginError" class="error-message" style="display:none;"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <div class="auth-options">
+                <label><input type="checkbox"> Remember Me</label>
+            </div>
+            <button type="submit" class="btn-auth">Login</button>
+            <div class="auth-switch">
+                Don't have an account? <a href="#" onclick="showRegister(); return false;">Register</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Register Page -->
+<div id="registerPage" class="auth-page" style="display:none;">
+    <div class="auth-container">
+        <div class="logo-container">
+            <i class="fas fa-dove" style="font-size: 60px; color: #4CAF50;"></i>
+        </div>
+        <h2>Register</h2>
+        <div id="registerError" class="error-message" style="display:none;"></div>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="registerEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="registerConfirm" required>
+            </div>
+            <button type="submit" class="btn-auth">Register</button>
+            <div class="auth-switch">
+                Already have an account? <a href="#" onclick="showLogin(); return false;">Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboardPage" class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="brand"><i class="fas fa-dove me-2"></i> IoT Poultry</div>
+        <div class="nav-buttons">
+            <button class="control-btn" onclick="showDashboard()">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+            <button class="control-btn" onclick="showFeeding()">
+                <i class="fas fa-drumstick-bite"></i> Feeding
+            </button>
+            <button class="control-btn" onclick="showWatering()">
+                <i class="fas fa-tint"></i> Watering
+            </button>
+            <button class="control-btn" onclick="showTemperature()">
+                <i class="fas fa-thermometer-half"></i> Temperature
+            </button>
+            <button class="control-btn" onclick="showChickens()">
+                <i class="fas fa-dove"></i> Chickens
+            </button>
+            <button class="control-btn" onclick="showReports()">
+                <i class="fas fa-file-alt"></i> Reports
+            </button>
+            <button class="control-btn" onclick="showAccount()">
+                <i class="fas fa-user-cog"></i> Account
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <!-- Topbar for Mobile -->
+    <div class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <h1>IoT Poultry Dashboard</h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Dashboard content will be loaded here -->
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal-content-custom">
+        <h3>Are you sure you want to logout?</h3>
+        <div class="modal-buttons">
+            <button class="confirm-btn" onclick="confirmLogout()">Yes, Logout</button>
+            <button class="cancel-btn" onclick="closeLogoutModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// User Management with localStorage (only for auth)
+let currentUser = null;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    const savedUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (savedUser) {
+        currentUser = savedUser;
+        showDashboardApp();
+    } else {
+        showLogin();
+    }
+});
+
+// Auth Functions
+function showLogin() {
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('registerPage').style.display = 'none';
+    document.getElementById('dashboardPage').style.display = 'none';
+}
+
+function showRegister() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('registerPage').style.display = 'flex';
+    document.getElementById('dashboardPage').style.display = 'none';
+}
+
+function showDashboardApp() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('registerPage').style.display = 'none';
+    document.getElementById('dashboardPage').style.display = 'block';
+    showDashboard();
+}
+
+// Login Form Handler
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        currentUser = { email: user.email, id: user.id, createdAt: user.createdAt };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        showDashboardApp();
+    } else {
+        document.getElementById('loginError').textContent = 'Invalid email or password';
+        document.getElementById('loginError').style.display = 'block';
+    }
+});
+
+// Register Form Handler
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('registerEmail').value;
+    const password = document.getElementById('registerPassword').value;
+    const confirm = document.getElementById('registerConfirm').value;
+    
+    if (password !== confirm) {
+        document.getElementById('registerError').textContent = 'Passwords do not match';
+        document.getElementById('registerError').style.display = 'block';
+        return;
+    }
+    
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    
+    if (users.find(u => u.email === email)) {
+        document.getElementById('registerError').textContent = 'Email already exists';
+        document.getElementById('registerError').style.display = 'block';
+        return;
+    }
+    
+    const newUser = {
+        id: Date.now().toString(),
+        email: email,
+        password: password,
+        createdAt: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+    };
+    
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    alert('Registration successful! Please login.');
+    showLogin();
+});
+
+// Logout Functions
+function openLogoutModal() {
+    document.getElementById('logoutModal').classList.add('show');
+}
+
+function closeLogoutModal() {
+    document.getElementById('logoutModal').classList.remove('show');
+}
+
+function confirmLogout() {
+    localStorage.removeItem('currentUser');
+    currentUser = null;
+    closeLogoutModal();
+    showLogin();
+}
+
+// Sidebar Functions
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+}
+
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('active');
+    document.getElementById('overlay').classList.remove('active');
+}
+
+// Navigation Functions
+function setActiveButton(btnText) {
+    document.querySelectorAll('.control-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.trim().includes(btnText)) {
+            btn.classList.add('active');
+        }
+    });
+}
+
+function showDashboard() {
+    setActiveButton('Dashboard');
+    const content = `
+        <h2>Welcome, ${currentUser.email}!</h2>
+        <p style="margin-bottom: 20px;">Here's an overview of your poultry system.</p>
+        <div class="dashboard-cards">
+            <div class="card">
+                <i class="fas fa-drumstick-bite"></i>
+                <h3>Feeding</h3>
+                <p>Monitor and control poultry feeding schedules.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-tint"></i>
+                <h3>Watering</h3>
+                <p>Track water supply and automate water flow.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-thermometer-half"></i>
+                <h3>Temperature</h3>
+                <p>View and regulate poultry house temperature.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-dove"></i>
+                <h3>Chickens</h3>
+                <p>Register and manage chicken feeding records.</p>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    closeSidebar();
+}
+
+function showFeeding() {
+    setActiveButton('Feeding');
+    const content = `
+        <div class="page-content">
+            <div class="page-header">
+                <h2 class="page-title"><i class="bi bi-nut"></i> Feeding Management</h2>
+            </div>
+            
+            <div class="alert alert-success text-center">
+                <strong>Scheduled Times:</strong> 8:00 AM, 12:00 PM, 4:00 PM
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>8:00 AM</td></tr>
+                        <tr><td>2</td><td>12:00 PM</td></tr>
+                        <tr><td>3</td><td>4:00 PM</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-3">
+                <button class="btn btn-primary px-4" onclick="startFeeding()">
+                    <i class="bi bi-play-circle"></i> Begin Feeding Schedule
+                </button>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    closeSidebar();
+}
+
+function startFeeding() {
+    alert('🐔 Feeding schedule started successfully!');
+}
+
+function showWatering() {
+    setActiveButton('Watering');
+    const content = `
+        <div class="page-content">
+            <h2 class="page-title">💧 Watering System</h2>
+            <div style="text-align: center; padding: 30px;">
+                <button class="btn btn-primary" onclick="checkWater()">Check Water Level</button>
+                <button id="beginWaterBtn" class="btn btn-success" style="display:none; margin-left: 10px;" onclick="beginWatering()">Begin Dispensing Water</button>
+                
+                <div style="margin: 30px auto; width: 160px; height: 260px; border: 6px solid #444; border-radius: 15px; background: linear-gradient(145deg, #f0f0f0, #dcdcdc); position: relative; overflow: hidden;">
+                    <div id="waterLevel" style="position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(to top, #1e90ff, #87cefa); transition: height 1s ease; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: bold;">
+                        <span id="waterPercent">0%</span>
+                    </div>
+                </div>
+                
+                <div id="waterStatus" style="margin-top: 20px; padding: 15px; border-radius: 10px; background: #f8f9fa;">
+                    Click the button to check water level.
+                </div>
+                
+                <div id="waterLog" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; text-align: left; max-height: 200px; overflow-y: auto;">
+                    <strong>Activity Log:</strong><br>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    closeSidebar();
+}
+
+function checkWater() {
+    const waterLevel = Math.floor(Math.random() * 100);
+    const waterDiv = document.getElementById('waterLevel');
+    const percentText = document.getElementById('waterPercent');
+    const statusDiv = document.getElementById('waterStatus');
+    const logDiv = document.getElementById('waterLog');
+    const beginBtn = document.getElementById('beginWaterBtn');
+    
+    waterDiv.style.height = waterLevel + '%';
+    percentText.textContent = waterLevel + '%';
+    
+    const time = new Date().toLocaleTimeString();
+    
+    if (waterLevel < 30) {
+        statusDiv.style.background = '#ffcccc';
+        statusDiv.style.color = '#b30000';
+        statusDiv.textContent = `Water Level: ${waterLevel}% - Status: LOW ⚠️`;
+        logDiv.innerHTML += `[${time}] ⚠️ Water is LOW! Please refill the tank.<br>`;
+        beginBtn.style.display = 'none';
+    } else {
+        statusDiv.style.background = '#ccffcc';
+        statusDiv.style.color = '#006600';
+        statusDiv.textContent = `Water Level: ${waterLevel}% - Status: HIGH ✅`;
+        logDiv.innerHTML += `[${time}] ✅ Water is HIGH! Ready to dispense.<br>`;
+        beginBtn.style.display = 'inline-block';
+    }
+    
+    logDiv.scrollTop = logDiv.scrollHeight;
+}
+
+function beginWatering() {
+    const logDiv = document.getElementById('waterLog');
+    const time = new Date().toLocaleTimeString();
+    const btn = document.getElementById('beginWaterBtn');
+    
+    logDiv.innerHTML += `[${time}] 🚿 Dispensing water...<br>`;
+    btn.disabled = true;
+    btn.textContent = 'Dispensing...';
+    
+    setTimeout(() => {
+        logDiv.innerHTML += `[${new Date().toLocaleTimeString()}] ✅ Water dispensing completed.<br>`;
+        btn.style.display = 'none';
+        btn.disabled = false;
+        btn.textContent = 'Begin Dispensing Water';
+        logDiv.scrollTop = logDiv.scrollHeight;
+    }, 3000);
+}
+
+function showTemperature() {
+    setActiveButton('Temperature');
+    const content = `
+        <div class="page-content">
+            <h2 class="page-title">🌡️ Temperature Control</h2>
+            <div style="padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <div>
+                        <h5>Environment Temperature</h5>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #4CAF50;" id="tempDisplay">25.0°C</div>
+                        <span class="badge bg-success">Comfortable</span>
+                    </div>
+                    <div style="display: flex; gap: 20px;">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoMode" checked>
+                            <label class="form-check-label" for="autoMode">Auto Mode</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded">
+                            <div class="fw-semibold">Heat Lamp / Light</div>
+                            <small class="text-muted">Turns ON at ≤ 20°C</small>
+                            <div class="mt-2">
+                                <span id="lightStatus" class="badge bg-secondary">OFF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded">
+                            <div class="fw-semibold">Exhaust Fan</div>
+                            <small class="text-muted">Turns ON at ≥ 30°C</small>
+                            <div class="mt-2">
+                                <span id="fanStatus" class="badge bg-secondary">OFF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tempLog" style="padding: 15px; background: #f8f9fa; border-radius: 10px; max-height: 200px; overflow-y: auto;">
+                    <strong>Activity Log:</strong><br>
+                    [System] Auto Mode ENABLED. Thresholds: Light ≤ 20°C / Fan ≥ 30°C.<br>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    startTemperatureSimulation();
+    closeSidebar();
+}
+
+let tempInterval;
+let currentTemp = 25.0;
+let lightOn = false;
+let fanOn = false;
+
+function startTemperatureSimulation() {
+    if (tempInterval) clearInterval(tempInterval);
+    
+    tempInterval = setInterval(() => {
+        const drift = (Math.random() - 0.5) * 1.5;
+        currentTemp = Math.max(15, Math.min(35, currentTemp + drift));
+        
+        const tempDisplay = document.getElementById('tempDisplay');
+        const lightStatus = document.getElementById('lightStatus');
+        const fanStatus = document.getElementById('fanStatus');
+        const tempLog = document.getElementById('tempLog');
+        
+        if (!tempDisplay) {
+            clearInterval(tempInterval);
+            return;
+        }
+        
+        tempDisplay.textContent = currentTemp.toFixed(1) + '°C';
+        
+        const time = new Date().toLocaleTimeString();
+        
+        // Auto control logic
+        if (document.getElementById('autoMode')?.checked) {
+            // Light control
+            if (!lightOn && currentTemp <= 20) {
+                lightOn = true;
+                lightStatus.className = 'badge bg-warning';
+                lightStatus.textContent = 'ON';
+                tempLog.innerHTML += `[${time}] Light ON (temp ≤ 20°C).<br>`;
+                tempLog.scrollTop = tempLog.scrollHeight;
+            } else if (lightOn && currentTemp >= 21) {
+                lightOn = false;
+                lightStatus.className = 'badge bg-secondary';
+                lightStatus.textContent = 'OFF';
+                tempLog.innerHTML += `[${time}] Light OFF (temp ≥ 21°C).<br>`;
+                tempLog.scrollTop = tempLog.scrollHeight;
+            }
+            
+            // Fan control
+            if (!fanOn && currentTemp >= 30) {
+                fanOn = true;
+                fanStatus.className = 'badge bg-primary';
+                fanStatus.textContent = 'ON';
+                tempLog.innerHTML += `[${time}] Fan ON (temp ≥ 30°C).<br>`;
+                tempLog.scrollTop = tempLog.scrollHeight;
+            } else if (fanOn && currentTemp <= 29) {
+                fanOn = false;
+                fanStatus.className = 'badge bg-secondary';
+                fanStatus.textContent = 'OFF';
+                tempLog.innerHTML += `[${time}] Fan OFF (temp ≤ 29°C).<br>`;
+                tempLog.scrollTop = tempLog.scrollHeight;
+            }
+        }
+    }, 2000);
+}
+
+function showChickens() {
+    setActiveButton('Chickens');
+    const content = `
+        <div class="page-content">
+            <h2 class="page-title">🐔 Chicken Feeding Registration</h2>
+            
+            <div class="mb-4 p-4 border rounded bg-light">
+                <h5 class="mb-3">Register Today's Feeding</h5>
+                <form id="chickenFeedForm" onsubmit="registerChickenFeeding(event)">
+                    <div class="mb-3">
+                        <label for="chickenCount" class="form-label">Number of Chickens to Feed</label>
+                        <input type="number" class="form-control" id="chickenCount" placeholder="Enter number of chickens" required min="1">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Register Feeding
+                    </button>
+                </form>
+            </div>
+
+            <div class="p-4 border rounded">
+                <h5 class="mb-3">📋 Feeding History</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Number of Chickens</th>
+                                <th>Date Registered</th>
+                            </tr>
+                        </thead>
+                        <tbody id="chickenFeedHistory">
+                            <tr><td colspan="3" class="text-center text-muted">No feeding records yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    loadChickenFeedHistory();
+    closeSidebar();
+}
+
+function registerChickenFeeding(event) {
+    event.preventDefault();
+    
+    const chickenCount = document.getElementById('chickenCount').value;
+    
+    if (!chickenCount || chickenCount <= 0) {
+        alert('Please enter a valid number of chickens.');
+        return;
+    }
+    
+    // Get existing records from localStorage
+    let feedRecords = JSON.parse(localStorage.getItem('chickenFeedRecords')) || [];
+    
+    const now = new Date();
+    const record = {
+        id: Date.now(),
+        count: chickenCount,
+        date: now.toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        })
+    };
+    
+    feedRecords.unshift(record); // Add to beginning
+    localStorage.setItem('chickenFeedRecords', JSON.stringify(feedRecords));
+    
+    // Reset form
+    document.getElementById('chickenFeedForm').reset();
+    
+    // Reload history
+    loadChickenFeedHistory();
+    
+    // Show success message
+    alert(`✅ Successfully registered feeding for ${chickenCount} chickens!`);
+}
+
+function loadChickenFeedHistory() {
+    const tbody = document.getElementById('chickenFeedHistory');
+    const feedRecords = JSON.parse(localStorage.getItem('chickenFeedRecords')) || [];
+    
+    if (feedRecords.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No feeding records yet.</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = '';
+    feedRecords.forEach((record, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td><strong>${record.count}</strong> chickens</td>
+            <td>${record.date}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function showReports() {
+    setActiveButton('Reports');
+    const content = `
+        <div class="page-content">
+            <h2 class="page-title">📊 Smart Poultry Automation Report</h2>
+            
+            <div class="text-center my-4">
+                <button class="btn btn-success px-4" onclick="generateReport()">📄 Generate Report</button>
+            </div>
+
+            <div id="reportContent" style="display:none;">
+                <div class="mb-4 p-4 border rounded">
+                    <p><strong>📅 Date:</strong> ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    <p><strong>📍 Location:</strong> Kamanukan Poultry Farm – House A</p>
+                    <p><strong>👩‍💻 System Mode:</strong> Automatic</p>
+                </div>
+
+                <div class="mb-4 p-4 border rounded">
+                    <h4>🕒 1. Feeding Report</h4>
+                    <table class="table">
+                        <tr><th>Time</th><th>Status</th><th>Remarks</th></tr>
+                        <tr><td>8:00 AM</td><td class="text-success">✅ Successful</td><td>Feed dispensed automatically for 12 seconds.</td></tr>
+                        <tr><td>12:00 PM</td><td class="text-success">✅ Successful</td><td>Feeder activated — all chickens observed feeding.</td></tr>
+                        <tr><td>4:00 PM</td><td class="text-success">✅ Successful</td><td>Feeder cycle completed, no blockage detected.</td></tr>
+                    </table>
+                    <p><strong>Summary:</strong> All three scheduled feedings were executed successfully according to set times.</p>
+                </div>
+
+                <div class="mb-4 p-4 border rounded">
+                    <h4>💧 2. Water Dispensing Report</h4>
+                    <table class="table">
+                        <tr><th>Time</th><th>Water Level</th><th>Action</th><th>Status</th></tr>
+                        <tr><td>9:15 AM</td><td>78%</td><td>Dispensing initiated</td><td class="text-success">✅ Completed</td></tr>
+                        <tr><td>2:30 PM</td><td>25%</td><td>Refill initiated</td><td class="text-warning">⚠️ Low → Refilled</td></tr>
+                    </table>
+                    <p><strong>Summary:</strong> Water tank monitored consistently. System automatically refilled when level dropped below 30%.</p>
+                </div>
+
+                <div class="mb-4 p-4 border rounded">
+                    <h4>🌡️ 3. Temperature Control Log</h4>
+                    <table class="table">
+                        <tr><th>Time</th><th>Temperature</th><th>Action</th><th>Device</th></tr>
+                        <tr><td>10:05 AM</td><td>20°C</td><td>Light ON</td><td>Heater/Light</td></tr>
+                        <tr><td>10:20 AM</td><td>25°C</td><td>Stable</td><td>—</td></tr>
+                        <tr><td>1:35 PM</td><td>30°C</td><td>Fan ON</td><td>Cooling Fan</td></tr>
+                        <tr><td>1:50 PM</td><td>27°C</td><td>Fan OFF</td><td>Cooling Fan</td></tr>
+                    </table>
+                    <p><strong>Summary:</strong> Temperature sensors accurately triggered actions to maintain optimal conditions.</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary px-4" onclick="window.print()">🖨️ Print Report</button>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    closeSidebar();
+}
+
+function generateReport() {
+    document.getElementById('reportContent').style.display = 'block';
+    event.target.style.display = 'none';
+}
+
+function showAccount() {
+    setActiveButton('Account');
+    const content = `
+        <div class="page-content">
+            <div class="account-box">
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 style="text-align: center; margin-bottom: 30px;">My Account</h2>
+                
+                <div class="account-info">
+                    <p><i class="fas fa-id-badge"></i> <b>ID:</b> <span>${currentUser.id}</span></p>
+                    <p><i class="fas fa-envelope"></i> <b>Email:</b> <span>${currentUser.email}</span></p>
+                    <p><i class="fas fa-calendar-alt"></i> <b>Created:</b> <span>${currentUser.createdAt}</span></p>
+                </div>
+                
+                <button class="logout-btn" onclick="openLogoutModal()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    `;
+    document.getElementById('mainContent').innerHTML = content;
+    closeSidebar();
+}
+</script>
+
+</body>
+</html>
